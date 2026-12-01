@@ -1,4 +1,20 @@
-node_modules
-dist
-dist-ssr
-*.local
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+backups/
+.DS_Store
+
+# Private and backup files
+.netlify/
+*.bak
+*.backup
+backups/
+node_modules/
+dist/
+.env
+.env.*

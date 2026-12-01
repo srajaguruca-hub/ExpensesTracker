@@ -82,7 +82,7 @@ export function validateExpenseInput({ amount, category, date }) {
     errors.amount = 'Amount is too large.';
   }
 
-  if (!CATEGORIES.includes(category)) {
+  if (typeof category !== 'string' || !category.trim() || category.trim().length > 40) {
     errors.category = 'Please select a valid category.';
   }
 

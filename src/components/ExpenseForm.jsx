@@ -9,6 +9,7 @@ import {
 export default function ExpenseForm({ onAddExpense }) {
   const [amount, setAmount] = useState('');
   const [category, setCategory] = useState(CATEGORIES[0]);
+  const [customCategory, setCustomCategory] = useState('');
   const [date, setDate] = useState(() => getTodayDateString());
   const [errors, setErrors] = useState({});
   const [feedback, setFeedback] = useState('');
@@ -23,6 +24,7 @@ export default function ExpenseForm({ onAddExpense }) {
 
   function handleCategoryChange(event) {
     setCategory(event.target.value);
+    setCustomCategory('');
     if (errors.category) {
       setErrors((prev) => ({ ...prev, category: undefined }));
     }
@@ -39,7 +41,8 @@ export default function ExpenseForm({ onAddExpense }) {
 
   function handleSubmit(event) {
     event.preventDefault();
-    const validation = validateExpenseInput({ amount, category, date });
+    const finalCategory = category === 'Other' ? customCategory.trim() : category;
+    const validation = validateExpenseInput({ amount, category: finalCategory, date });
 
     if (!validation.isValid) {
       setErrors(validation.errors);
@@ -49,13 +52,14 @@ export default function ExpenseForm({ onAddExpense }) {
 
     onAddExpense({
       amount: validation.normalizedAmount,
-      category,
+      category: finalCategory,
       date,
     });
 
     const today = getTodayDateString();
     setAmount('');
     setCategory(CATEGORIES[0]);
+    setCustomCategory('');
     setDate(today);
     setErrors({});
     setFeedback(
@@ -124,6 +128,19 @@ export default function ExpenseForm({ onAddExpense }) {
                 </option>
               ))}
             </select>
+            {category === 'Other' && (
+              <input
+                type="text"
+                name="customCategory"
+                placeholder="Enter your category (e.g. Medical, Petrol)"
+                value={customCategory}
+                onChange={(e) => setCustomCategory(e.target.value)}
+                maxLength={40}
+                required
+                className="form-input"
+                aria-label="Custom category"
+              />
+            )}
             {errors.category && (
               <p id="category-error" className="field-error" role="alert">
                 {errors.category}
